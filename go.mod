@@ -3,7 +3,7 @@ module github.com/MarcZX10/gauge-and-grain
 go 1.26.1
 
 require (
-	github.com/charmbracelet/bubbletea v1.3.10
+	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/charmbracelet/lipgloss v1.1.0
 	github.com/charmbracelet/x/term v0.2.2
 	github.com/klauspost/compress v1.20.3
