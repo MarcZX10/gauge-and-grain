@@ -66,6 +66,31 @@ func TestCostUsesCacheMultipliers(t *testing.T) {
 	}
 }
 
+func TestStandardCodexModelRates(t *testing.T) {
+	table, err := Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []struct {
+		id                       string
+		input, cacheRead, output float64
+	}{
+		{"gpt-6.2-astra", 8, 0.4, 40},
+		{"gpt-6.2-sol", 2, 0.1, 10},
+		{"gpt-6.3-astra", 8, 0.4, 40},
+	} {
+		price := table.Lookup(want.id)
+		if price == nil || price.CacheRead == nil {
+			t.Errorf("%s is missing standard input, cached input, or output pricing", want.id)
+			continue
+		}
+		if price.Input != want.input || *price.CacheRead != want.cacheRead || price.Output != want.output {
+			t.Errorf("%s rates = %g/%g/%g, want %g/%g/%g", want.id,
+				price.Input, *price.CacheRead, price.Output, want.input, want.cacheRead, want.output)
+		}
+	}
+}
+
 func TestUserOverrideWinsAndBadFileFails(t *testing.T) {
 	dir := t.TempDir()
 	good := filepath.Join(dir, "p.json")
